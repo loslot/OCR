@@ -11,6 +11,8 @@ import {
   Lock,
   Globe,
   CheckCircle2,
+  Mic,
+  Volume2,
 } from "lucide-react";
 import LandingNavbar from "@/components/layout/LandingNavbar";
 import Footer from "@/components/layout/Footer";
@@ -81,6 +83,22 @@ export default function LandingPage() {
                 >
                   <span>OPEN DASHBOARD</span>
                   <ArrowRight className="w-4 h-4 text-[#39FF14]" />
+                </Link>
+              </div>
+              <div className="mt-3 sm:mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+                <Link
+                  href="/speech"
+                  className="w-full sm:w-auto px-5 sm:px-6 py-3 rounded-xl font-mono text-xs font-semibold tracking-wider text-[#39FF14] bg-[#0D1210] border border-[#39FF14]/40 hover:bg-[#39FF14]/10 transition-all flex items-center justify-center gap-2"
+                >
+                  <Mic className="w-4 h-4" />
+                  <span>SPEECH TO TEXT</span>
+                </Link>
+                <Link
+                  href="/text-to-speech"
+                  className="w-full sm:w-auto px-5 sm:px-6 py-3 rounded-xl font-mono text-xs font-semibold tracking-wider text-[#39FF14] bg-[#0D1210] border border-[#39FF14]/40 hover:bg-[#39FF14]/10 transition-all flex items-center justify-center gap-2"
+                >
+                  <Volume2 className="w-4 h-4" />
+                  <span>TEXT TO SPEECH</span>
                 </Link>
               </div>
             </ScrollReveal>
@@ -225,6 +243,81 @@ export default function LandingPage() {
                         <p className="text-sm text-[#8B9690] leading-relaxed font-sans">
                           {feat.desc}
                         </p>
+                      </div>
+                    </div>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= VOICE SECTION ================= */}
+        <section id="voice" className="py-24 px-4 sm:px-6 lg:px-8 border-t border-[#1A2720] relative">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <ScrollReveal>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111816] border border-[#1A2720] text-xs font-mono text-[#39FF14] mb-4">
+                  <span>{"// VOICE_MODULES"}</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-mono font-bold text-[#F5F7F5] uppercase">
+                  SPEAK IT. HEAR IT.
+                </h2>
+                <p className="mt-4 text-[#8B9690] font-sans text-base">
+                  Convert your voice to text and text to voice, in English and Khmer.
+                </p>
+              </ScrollReveal>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {[
+                {
+                  title: "Speech to Text",
+                  desc: "Press the mic and speak. Your words are transcribed live into an editable buffer you can copy, download as TXT, or play back.",
+                  icon: Mic,
+                  tag: "EN + KM DICTATION",
+                  href: "/speech",
+                  cta: "START SPEAKING",
+                  note: "Works in Chrome, Edge & Safari",
+                },
+                {
+                  title: "Text to Speech",
+                  desc: "Type, paste, or send extracted OCR text and hear it read aloud with a natural voice. Download the result as an MP3.",
+                  icon: Volume2,
+                  tag: "EN + KM VOICES",
+                  href: "/text-to-speech",
+                  cta: "START LISTENING",
+                  note: "Works in every modern browser",
+                },
+              ].map((mod, i) => {
+                const Icon = mod.icon;
+                return (
+                  <ScrollReveal key={mod.title} delay={i * 0.1}>
+                    <div className="group p-8 rounded-2xl bg-[#111816]/80 border border-[#1A2720] hover:border-[#39FF14]/40 hover:shadow-[0_0_25px_rgba(57,255,20,0.1)] transition-all duration-300 h-full flex flex-col justify-between gap-6 backdrop-blur-md">
+                      <div>
+                        <div className="flex items-center justify-between mb-5">
+                          <div className="p-4 rounded-2xl bg-[#0D1210] border border-[#1A2720] text-[#39FF14] group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(57,255,20,0.15)]">
+                            <Icon className="w-7 h-7" />
+                          </div>
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#080B0A] border border-[#1A2720] text-[#8B9690]">
+                            {mod.tag}
+                          </span>
+                        </div>
+                        <h3 className="font-mono text-xl font-semibold text-[#F5F7F5] mb-2 group-hover:text-[#39FF14] transition-colors uppercase">
+                          {mod.title}
+                        </h3>
+                        <p className="text-sm text-[#8B9690] leading-relaxed font-sans">{mod.desc}</p>
+                      </div>
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <Link
+                          href={mod.href}
+                          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-mono text-xs font-semibold text-[#080B0A] bg-[#39FF14] hover:bg-[#00E676] shadow-[0_0_20px_rgba(57,255,20,0.3)] transition-all"
+                        >
+                          <Icon className="w-4 h-4" />
+                          <span>{mod.cta}</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
+                        <span className="text-[11px] font-mono text-[#8B9690]">{mod.note}</span>
                       </div>
                     </div>
                   </ScrollReveal>

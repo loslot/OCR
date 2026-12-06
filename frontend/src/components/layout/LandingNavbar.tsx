@@ -12,6 +12,7 @@ export default function LandingNavbar() {
 
   const navLinks = [
     { label: "// FEATURES", href: "/#features" },
+    { label: "// VOICE", href: "/#voice" },
     { label: "// ARCHITECTURE", href: "/#how-it-works" },
     { label: "DASHBOARD", href: "/dashboard", icon: LayoutDashboard },
     { label: "HISTORY", href: "/history", icon: History },

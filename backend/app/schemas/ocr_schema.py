@@ -58,3 +58,12 @@ class ErrorResponse(BaseModel):
     """Standardized error response schema."""
 
     detail: str = Field(..., description="Error message detail")
+
+
+class TTSRequest(BaseModel):
+    """Schema for text-to-speech request."""
+
+    text: str = Field(..., description="Text to convert to speech", max_length=20000)
+    language: str = Field(
+        default="en", description="Language: 'en', 'km', or 'km+en'", examples=["km"]
+    )

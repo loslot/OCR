@@ -11,6 +11,8 @@ import {
   ArrowUpRight,
   UploadCloud,
   Sparkles,
+  Mic,
+  Volume2,
 } from "lucide-react";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import StatCard from "@/components/ui/StatCard";
@@ -89,13 +91,29 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        <Link
-          href="/scanner"
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-semibold text-[#080B0A] bg-[#39FF14] hover:bg-[#00E676] shadow-[0_0_20px_rgba(57,255,20,0.3)] transition-all shrink-0"
-        >
-          <Zap className="w-4 h-4 fill-current" />
-          <span>NEW EXTRACTION</span>
-        </Link>
+        <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+          <Link
+            href="/speech"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-semibold text-[#39FF14] bg-[#0D1210] border border-[#39FF14]/40 hover:bg-[#39FF14]/10 transition-all"
+          >
+            <Mic className="w-4 h-4" />
+            <span>SPEECH TO TEXT</span>
+          </Link>
+          <Link
+            href="/text-to-speech"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-semibold text-[#39FF14] bg-[#0D1210] border border-[#39FF14]/40 hover:bg-[#39FF14]/10 transition-all"
+          >
+            <Volume2 className="w-4 h-4" />
+            <span>TEXT TO SPEECH</span>
+          </Link>
+          <Link
+            href="/scanner"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-semibold text-[#080B0A] bg-[#39FF14] hover:bg-[#00E676] shadow-[0_0_20px_rgba(57,255,20,0.3)] transition-all"
+          >
+            <Zap className="w-4 h-4 fill-current" />
+            <span>NEW EXTRACTION</span>
+          </Link>
+        </div>
       </div>
 
       {/* Top Telemetry / Stat Cards */}
@@ -229,6 +247,54 @@ export default function DashboardPage() {
             >
               <Zap className="w-3.5 h-3.5 fill-current" />
               <span>LAUNCH SCANNER WORKSPACE</span>
+            </Link>
+          </div>
+
+          {/* Speech to Text Shortcut Card */}
+          <div className="p-6 rounded-2xl bg-[#111816]/90 border border-[#1A2720] relative overflow-hidden backdrop-blur-md">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#39FF14]/5 rounded-full blur-2xl pointer-events-none" />
+
+            <div className="flex items-center gap-2 text-xs font-mono text-[#39FF14] uppercase tracking-wider mb-2">
+              <Mic className="w-4 h-4" />
+              <span>VOICE_CAPTURE</span>
+            </div>
+            <h4 className="font-mono text-base font-semibold text-[#F5F7F5] mb-2">
+              SPEECH TO TEXT
+            </h4>
+            <p className="text-xs text-[#8B9690] font-sans mb-5 leading-relaxed">
+              Speak in English or Khmer and get a live transcript you can edit, copy, download, or listen back to.
+            </p>
+
+            <Link
+              href="/speech"
+              className="w-full py-3 rounded-xl font-mono text-xs font-semibold text-[#39FF14] bg-[#0D1210] border border-[#39FF14]/40 hover:bg-[#39FF14]/10 flex items-center justify-center gap-2 transition-all"
+            >
+              <Mic className="w-3.5 h-3.5" />
+              <span>OPEN SPEECH TO TEXT</span>
+            </Link>
+          </div>
+
+          {/* Text to Speech Shortcut Card */}
+          <div className="p-6 rounded-2xl bg-[#111816]/90 border border-[#1A2720] relative overflow-hidden backdrop-blur-md">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#39FF14]/5 rounded-full blur-2xl pointer-events-none" />
+
+            <div className="flex items-center gap-2 text-xs font-mono text-[#39FF14] uppercase tracking-wider mb-2">
+              <Volume2 className="w-4 h-4" />
+              <span>VOICE_SYNTHESIS</span>
+            </div>
+            <h4 className="font-mono text-base font-semibold text-[#F5F7F5] mb-2">
+              TEXT TO SPEECH
+            </h4>
+            <p className="text-xs text-[#8B9690] font-sans mb-5 leading-relaxed">
+              Turn English or Khmer text into natural speech. Listen instantly or download it as an MP3.
+            </p>
+
+            <Link
+              href="/text-to-speech"
+              className="w-full py-3 rounded-xl font-mono text-xs font-semibold text-[#39FF14] bg-[#0D1210] border border-[#39FF14]/40 hover:bg-[#39FF14]/10 flex items-center justify-center gap-2 transition-all"
+            >
+              <Volume2 className="w-3.5 h-3.5" />
+              <span>OPEN TEXT TO SPEECH</span>
             </Link>
           </div>
 

@@ -12,6 +12,7 @@ from app.api.ocr import (
     get_ocr_history,
     router as ocr_router,
 )
+from app.api.speech import router as speech_router
 from app.core.config import settings
 from app.schemas.ocr_schema import (
     DeleteResponse,
@@ -115,6 +116,9 @@ app.include_router(ocr_router, prefix=settings.API_PREFIX)
 
 # Also mount OCR routes without /api prefix (/ocr/extract, /ocr/history) to avoid 404
 app.include_router(ocr_router, include_in_schema=False)
+
+# Speech routes (/api/speech/tts)
+app.include_router(speech_router, prefix=settings.API_PREFIX)
 
 
 # Direct route aliases for /api/extract and /extract (in case /ocr subpath is omitted)

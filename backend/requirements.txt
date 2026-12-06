@@ -6,3 +6,4 @@ pydantic-settings>=2.2.0
 pytesseract>=0.3.10
 opencv-python-headless>=4.9.0
 numpy>=1.26.0
+gTTS>=2.5.0

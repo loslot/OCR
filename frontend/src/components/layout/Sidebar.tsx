@@ -10,6 +10,8 @@ import {
   Activity,
   Zap,
   X,
+  Mic,
+  Volume2,
 } from "lucide-react";
 import { useGetHealthQuery } from "@/lib/api/apiSlice";
 import { cn } from "@/lib/utils";
@@ -34,6 +36,16 @@ export default function Sidebar({ onCloseMobile }: SidebarProps) {
       label: "OCR Scanner",
       href: "/scanner",
       icon: Scan,
+    },
+    {
+      label: "Speech to Text",
+      href: "/speech",
+      icon: Mic,
+    },
+    {
+      label: "Text to Speech",
+      href: "/text-to-speech",
+      icon: Volume2,
     },
     {
       label: "History",

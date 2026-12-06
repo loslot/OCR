@@ -62,4 +62,5 @@ export const API_ENDPOINTS = {
   EXTRACT: "/api/ocr/extract",
   HISTORY: "/api/ocr/history",
   DOCUMENT_BY_ID: (id: string) => `/api/ocr/${encodeURIComponent(id)}`,
+  TTS: "/api/speech/tts",
 } as const;

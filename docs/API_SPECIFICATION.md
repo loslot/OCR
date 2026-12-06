@@ -144,3 +144,29 @@ Deletes the document's JSON record and its uploaded image file from local storag
   "success": true
 }
 ```
+
+---
+
+## 6. Text to Speech
+
+### `POST /api/speech/tts`
+
+Converts text to an MP3 clip using gTTS (Google Translate TTS). No model runs on the server, so it fits Render's free tier.
+
+#### Request (`application/json`)
+```json
+{ "text": "សួស្តី Hello", "language": "km" }
+```
+`language`: `en`, `km`, or `km+en` (mixed is read with the Khmer voice). Max 5000 characters.
+
+#### Response (`200 OK`)
+`Content-Type: audio/mpeg` — raw MP3 bytes.
+
+#### Error Responses
+| Status | Reason |
+|--------|--------|
+| 400 | Empty text or unsupported language |
+| 413 | Text longer than 5000 characters |
+| 502 | Upstream speech service unavailable |
+
+> **Speech to text** runs entirely in the browser (Web Speech API, `en-US` / `km-KH`), so it has no backend endpoint. It works in Chrome, Edge and Safari; the Dictate button is hidden in browsers without support (e.g. Firefox).

@@ -13,11 +13,17 @@ import {
   Layers,
   ChevronDown,
   ChevronUp,
+  Volume2,
+  Square,
+  Loader2,
+  Mic,
+  MicOff,
 } from "lucide-react";
 import type { OCRResponse } from "@/types/ocr";
 import ConfidenceBadge from "@/components/ui/ConfidenceBadge";
 import { countWords, downloadTextFile } from "@/lib/utils";
 import { toast } from "sonner";
+import { useSpeechToText, useTextToSpeech } from "@/lib/hooks/useSpeech";
 
 interface OCRResultProps {
   result: OCRResponse | null;
@@ -34,6 +40,40 @@ export default function OCRResult({
 
   // If user edited text, display edited text; otherwise the original extracted text
   const currentText = editedText !== null ? editedText : result?.extracted_text || "";
+  const speechLanguage = result?.language || "en";
+
+  const tts = useTextToSpeech();
+  const stt = useSpeechToText({
+    onFinalTranscript: (spoken) => {
+      setEditedText((prev) => {
+        const base = prev !== null ? prev : result?.extracted_text || "";
+        const sep = base && !/\s$/.test(base) ? " " : "";
+        return base + sep + spoken;
+      });
+    },
+    onError: (message) => toast.error(message),
+  });
+
+  const handleReadAloud = async () => {
+    if (tts.state !== "idle") {
+      tts.stop();
+      return;
+    }
+    try {
+      await tts.speak(currentText, speechLanguage);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not read the text aloud.");
+    }
+  };
+
+  const handleDictation = () => {
+    if (stt.isListening) {
+      stt.stop();
+    } else {
+      stt.start(speechLanguage);
+      toast.info("Listening… speak to add text. Click the mic again to stop.");
+    }
+  };
 
   const handleCopy = () => {
     if (!currentText) return;
@@ -89,8 +129,58 @@ export default function OCRResult({
           </span>
         </div>
 
-        {/* Action Buttons: Copy & Download */}
-        <div className="flex items-center gap-2">
+        {/* Action Buttons: Read Aloud, Dictate, Copy & Download */}
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            onClick={handleReadAloud}
+            disabled={!currentText.trim() && tts.state === "idle"}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-[#F5F7F5] bg-[#0D1210] border border-[#1A2720] hover:border-[#39FF14]/40 hover:text-[#39FF14] transition-all disabled:opacity-40 disabled:pointer-events-none"
+            title={tts.state === "idle" ? "Read text aloud" : "Stop reading"}
+            aria-pressed={tts.state !== "idle"}
+          >
+            {tts.state === "loading" ? (
+              <>
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <span>LOADING</span>
+              </>
+            ) : tts.state === "playing" ? (
+              <>
+                <Square className="w-3.5 h-3.5 text-[#39FF14]" />
+                <span>STOP</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="w-3.5 h-3.5" />
+                <span>LISTEN</span>
+              </>
+            )}
+          </button>
+
+          {stt.isSupported && (
+            <button
+              onClick={handleDictation}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border transition-all ${
+                stt.isListening
+                  ? "text-[#FF4D4D] bg-[#FF4D4D]/10 border-[#FF4D4D]/40 animate-pulse"
+                  : "text-[#F5F7F5] bg-[#0D1210] border-[#1A2720] hover:border-[#39FF14]/40 hover:text-[#39FF14]"
+              }`}
+              title={stt.isListening ? "Stop dictation" : "Dictate text (speech to text)"}
+              aria-pressed={stt.isListening}
+            >
+              {stt.isListening ? (
+                <>
+                  <MicOff className="w-3.5 h-3.5" />
+                  <span>STOP MIC</span>
+                </>
+              ) : (
+                <>
+                  <Mic className="w-3.5 h-3.5" />
+                  <span>DICTATE</span>
+                </>
+              )}
+            </button>
+          )}
+
           <button
             onClick={handleCopy}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-[#F5F7F5] bg-[#0D1210] border border-[#1A2720] hover:border-[#39FF14]/40 hover:text-[#39FF14] transition-all"
@@ -139,6 +229,12 @@ export default function OCRResult({
           rows={12}
           className="w-full flex-1 p-4 rounded-xl bg-[#080B0A] border border-[#1A2720] focus:border-[#39FF14]/50 focus:ring-1 focus:ring-[#39FF14]/40 text-[#F5F7F5] font-mono text-sm leading-relaxed resize-none outline-none selection:bg-[#39FF14]/20 selection:text-[#39FF14] transition-all"
         />
+        {stt.isListening && (
+          <div className="mt-2 px-3 py-2 rounded-lg bg-[#0D1210] border border-[#FF4D4D]/30 text-xs font-mono text-[#8B9690] flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#FF4D4D] animate-pulse shrink-0" />
+            <span className="truncate">{stt.interim || "Listening…"}</span>
+          </div>
+        )}
       </div>
 
       {/* Segment Breakdown Accordion */}
